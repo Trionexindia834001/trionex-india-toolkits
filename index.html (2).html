@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIONEX INDIA — Social Media Ops Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1628;
+  --navy-2:#0F1F38;
+  --blue:#2563EB;
+  --gold:#F59E0B;
+  --white:#F8FAFC;
+  --grey:#9AA9BE;
+  --line:rgba(148,163,184,.14);
+  --green:#22C55E;
+  --red:#EF4444;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--navy);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.5;
+}
+h1,h2,h3,.display{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.01em;}
+.mono,.label{font-family:'Inter',sans-serif;}
+a{color:inherit;}
+
+/* Layout shell */
+.shell{display:flex;min-height:100vh;}
+nav.side{
+  width:230px;flex:0 0 230px;
+  background:var(--navy-2);
+  border-right:1px solid var(--line);
+  padding:28px 18px;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+nav.side .brand{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+nav.side .brand .dot{width:10px;height:10px;border-radius:2px;background:var(--gold);}
+nav.side .brand span{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;}
+nav.side .tag{font-size:11px;color:var(--grey);margin:0 0 26px;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:.08em;}
+nav.side button.nav-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:none;border:none;color:var(--grey);
+  padding:10px 12px;border-radius:8px;font-family:'Inter',sans-serif;
+  font-size:13.5px;font-weight:500;cursor:pointer;margin-bottom:2px;
+  transition:background .15s,color .15s;
+}
+nav.side button.nav-item:hover{background:rgba(37,99,235,.1);color:var(--white);}
+nav.side button.nav-item.active{background:rgba(37,99,235,.16);color:var(--white);box-shadow:inset 2px 0 0 var(--blue);}
+nav.side button.nav-item .num{color:var(--gold);font-weight:700;width:18px;flex:0 0 18px;font-size:12px;}
+
+main{flex:1;padding:40px 48px 100px;max-width:1180px;}
+.view{display:none;animation:fade .25s ease;}
+.view.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+.eyebrow{color:var(--gold);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;}
+h1.page-title{font-size:34px;margin:0 0 8px;}
+p.page-sub{color:var(--grey);font-size:15px;max-width:640px;margin:0 0 34px;}
+
+.card{background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:22px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media(max-width:1000px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr;}}
+
+/* Dashboard stat cards */
+.stat{padding:20px;border-radius:12px;background:var(--navy-2);border:1px solid var(--line);}
+.stat .n{font-family:'Syne',sans-serif;font-weight:800;font-size:30px;color:var(--white);}
+.stat .l{color:var(--grey);font-size:12.5px;margin-top:4px;font-family:'Inter',sans-serif;}
+.stat .n.gold{color:var(--gold);}
+
+/* Buttons */
+button{font-family:'Inter',sans-serif;}
+.btn{
+  background:var(--blue);color:#fff;border:none;padding:9px 16px;border-radius:7px;
+  font-size:13px;font-weight:600;cursor:pointer;transition:filter .15s;
+}
+.btn:hover{filter:brightness(1.12);}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--grey);}
+.btn.ghost:hover{color:var(--white);border-color:var(--blue);}
+.btn.gold{background:var(--gold);color:var(--navy);}
+.btn.sm{padding:6px 11px;font-size:12px;}
+.copy-btn{background:rgba(37,99,235,.12);color:#93b4ff;border:1px solid rgba(37,99,235,.3);border-radius:6px;padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;}
+.copy-btn:hover{background:rgba(37,99,235,.22);}
+.copy-btn.copied{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.4);color:#7fe3a4;}
+
+/* Calendar */
+.cal-filters{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.chip{background:var(--navy-2);border:1px solid var(--line);color:var(--grey);padding:6px 13px;border-radius:20px;font-size:12.5px;cursor:pointer;font-family:'Inter',sans-serif;}
+.chip.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cal-day{
+  border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;
+  display:flex;gap:14px;align-items:flex-start;background:var(--navy-2);
+}
+.cal-day.done{opacity:.45;}
+.cal-day .d-num{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--gold);width:34px;flex:0 0 34px;text-align:center;padding-top:2px;}
+.cal-day .d-body{flex:1;min-width:0;}
+.cal-day .d-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px;}
+.tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.03em;font-family:'Inter',sans-serif;}
+.tag.reel{background:rgba(37,99,235,.18);color:#8fb4ff;}
+.tag.carousel{background:rgba(245,158,11,.16);color:var(--gold);}
+.tag.story{background:rgba(148,163,184,.14);color:var(--grey);}
+.tag.meme{background:rgba(236,72,153,.14);color:#f6a8d3;}
+.tag.high{background:rgba(239,68,68,.14);color:#fb9494;}
+.tag.med{background:rgba(245,158,11,.1);color:#f3c98a;}
+.d-topic{font-weight:600;font-size:14.5px;margin:0 0 3px;}
+.d-hook{color:var(--grey);font-size:13px;font-style:italic;margin:0 0 3px;}
+.d-meta{color:#6b7c93;font-size:12px;font-family:'Inter',sans-serif;}
+.cal-day input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);margin-top:2px;cursor:pointer;}
+
+/* Hooks */
+.hook-cats{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.hook-item{border:1px solid var(--line);border-radius:9px;padding:13px 15px;margin-bottom:8px;background:var(--navy-2);display:flex;justify-content:space-between;gap:14px;align-items:center;}
+.hook-item .txt{font-size:13.5px;flex:1;}
+.hook-item .idx{color:var(--gold);font-weight:700;margin-right:6px;font-family:'Inter',sans-serif;font-size:12px;}
+
+/* Hashtags */
+.tier-card{margin-bottom:16px;}
+.tier-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.tier-head h3{font-size:15px;margin:0;}
+.tier-head .desc{color:var(--grey);font-size:12px;font-family:'Inter',sans-serif;}
+.htag-list{display:flex;flex-wrap:wrap;gap:7px;}
+.htag{background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.25);color:#a9c4ff;padding:5px 11px;border-radius:6px;font-size:12.5px;font-family:'Inter',sans-serif;cursor:pointer;}
+.htag.selected{background:var(--blue);color:#fff;}
+.htag-output{margin-top:16px;padding:14px;background:var(--navy);border:1px dashed var(--line);border-radius:8px;font-size:13px;color:var(--grey);min-height:20px;word-break:break-word;}
+
+/* Captions */
+.cap-card{margin-bottom:16px;}
+.cap-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.cap-body{white-space:pre-wrap;font-size:13px;color:#c9d3e0;line-height:1.65;font-family:'Inter',sans-serif;}
+
+/* Score tool */
+.score-check{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);}
+.score-check:last-child{border-bottom:none;}
+.score-check input{width:17px;height:17px;margin-top:2px;accent-color:var(--blue);cursor:pointer;}
+.score-check label{font-size:13.5px;cursor:pointer;}
+.score-ring{text-align:center;padding:20px 0;}
+.score-ring .big{font-family:'Syne',sans-serif;font-weight:800;font-size:48px;color:var(--gold);}
+.score-ring .of{color:var(--grey);font-size:14px;}
+.score-verdict{text-align:center;font-size:13px;color:var(--grey);margin-top:6px;}
+
+/* Tracker */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;color:var(--grey);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--line);font-family:'Inter',sans-serif;}
+td{padding:9px 10px;border-bottom:1px solid var(--line);}
+input[type=text],input[type=number],input[type=date],select{
+  background:var(--navy);border:1px solid var(--line);color:var(--white);
+  padding:8px 10px;border-radius:6px;font-size:13px;font-family:'DM Sans',sans-serif;width:100%;
+}
+.tracker-form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:20px;align-items:end;}
+.tracker-form label{font-size:11px;color:var(--grey);display:block;margin-bottom:4px;font-family:'Inter',sans-serif;}
+.del-btn{background:none;border:none;color:#6b7c93;cursor:pointer;font-size:15px;}
+.del-btn:hover{color:var(--red);}
+
+/* Brand kit */
+.swatch{border-radius:10px;padding:16px;height:90px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Inter',sans-serif;}
+.swatch .hex{font-size:12px;font-weight:600;}
+.swatch .name{font-size:11px;opacity:.8;}
+
+.footer-note{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:#5c6b81;font-size:12px;font-family:'Inter',sans-serif;}
+
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-thumb{background:#1c2c48;border-radius:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+.section-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.section-h h2{font-size:19px;margin:0;}
+
+@media(max-width:820px){
+  .shell{flex-direction:column;}
+  nav.side{width:100%;flex:none;height:auto;position:relative;display:flex;overflow-x:auto;gap:4px;padding:14px;}
+  nav.side .brand,nav.side .tag{display:none;}
+  nav.side button.nav-item{white-space:nowrap;width:auto;}
+  main{padding:24px 18px 80px;}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr;}
+  .tracker-form{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <nav class="side">
+    <div class="brand"><span class="dot"></span><span>TRIONEX INDIA</span></div>
+    <p class="tag">Social Ops Toolkit</p>
+    <button class="nav-item active" data-view="dashboard"><span class="num">•</span>Dashboard</button>
+    <button class="nav-item" data-view="brand"><span class="num">01</span>Brand Kit</button>
+    <button class="nav-item" data-view="calendar"><span class="num">02</span>Content Calendar</button>
+    <button class="nav-item" data-view="hooks"><span class="num">03</span>Hook Library</button>
+    <button class="nav-item" data-view="captions"><span class="num">04</span>Caption Templates</button>
+    <button class="nav-item" data-view="hashtags"><span class="num">05</span>Hashtag Builder</button>
+    <button class="nav-item" data-view="score"><span class="num">06</span>Content Score</button>
+    <button class="nav-item" data-view="schedule"><span class="num">07</span>Posting Times</button>
+    <button class="nav-item" data-view="tracker"><span class="num">08</span>Performance Tracker</button>
+  </nav>
+
+  <main>
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <p class="eyebrow">Overview</p>
+      <h1 class="page-title">Social Media Command Center</h1>
+      <p class="page-sub">Everything from the TRIONEX INDIA content system in one working toolkit — calendar, hooks, hashtags, captions, and lead tracking. All data stays in this browser.</p>
+      <div class="grid4" style="margin-bottom:28px;">
+        <div class="stat"><div class="n gold" id="stat-done">0/30</div><div class="l">Calendar days completed</div></div>
+        <div class="stat"><div class="n">50</div><div class="l">Tested hooks ready</div></div>
+        <div class="stat"><div class="n">22</div><div class="l">Curated hashtags loaded</div></div>
+        <div class="stat"><div class="n" id="stat-leads">0</div><div class="l">DM leads logged</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin-top:0;">Quick Start — Day 1 Priority</h3>
+          <p style="color:var(--grey);font-size:13px;">1. Optimize Instagram bio (30 min)<br>2. Create Story Highlight covers in Canva (1 hr)<br>3. Film Reel #1 — "5 Reasons Your Meta Ads Are Failing" (2 hr)<br>4. Design Carousel #1 — "Meta Algorithm 2026" (2 hr)<br>5. Set up DM automation for "AUDIT" keyword (30 min)</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">90-Day Targets</h3>
+          <p style="color:var(--grey);font-size:13px;">Day 30 → 500+ followers · 20+ DM leads · 1 client closed<br>Day 60 → 1,500+ followers · 50+ DM leads · 3 clients closed<br>Day 90 → 3,000+ followers · 100+ DM leads · 5+ clients closed</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRAND KIT -->
+    <div class="view" id="view-brand">
+      <p class="eyebrow">Module 01</p>
+      <h1 class="page-title">Brand Identity System</h1>
+      <p class="page-sub">"TRIONEX INDIA is where Indian businesses come to grow faster, spend smarter, and dominate their market."</p>
+
+      <div class="section-h"><h2>Color Palette</h2></div>
+      <div class="grid4" style="margin-bottom:30px;">
+        <div class="swatch" style="background:#0A1628;color:#fff;"><div class="hex">#0A1628</div><div class="name">Deep Navy — Primary</div></div>
+        <div class="swatch" style="background:#2563EB;color:#fff;"><div class="hex">#2563EB</div><div class="name">Electric Blue — Accent</div></div>
+        <div class="swatch" style="background:#F59E0B;color:#0A1628;"><div class="hex">#F59E0B</div><div class="name">Gold — Premium</div></div>
+        <div class="swatch" style="background:#F8FAFC;color:#0A1628;"><div class="hex">#F8FAFC</div><div class="name">White — Contrast</div></div>
+      </div>
+
+      <div class="section-h"><h2>Typography</h2></div>
+      <div class="grid3" style="margin-bottom:30px;">
+        <div class="card"><div class="label" style="color:var(--grey);font-size:11px;text-transform:uppercase;">Display</div><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:26px;">Syne</div><p style="color:var(--grey);font-size:12.5px;">Geometric, luxury feel — headings</p></div>
+        <div class="card"><div class="label" style="color:var(--grey);font-size:11px;text-transform:uppercase;">Primary</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:26px;">Inter</div><p style="color:var(--grey);font-size:12.5px;">Ultra-modern, used by tech giants</p></div>
+        <div class="card"><div class="label" style="color:var(--grey);font-size:11px;text-transform:uppercase;">Body</div><div style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:26px;">DM Sans</div><p style="color:var(--grey);font-size:12.5px;">Highly readable, premium body copy</p></div>
+      </div>
+
+      <div class="section-h"><h2>Recommended Bio</h2></div>
+      <div class="card" style="position:relative;">
+        <pre id="bio-text" style="white-space:pre-wrap;font-family:'Inter',sans-serif;font-size:13.5px;margin:0;color:#c9d3e0;">TRIONEX INDIA 🇮🇳
+📈 Digital &amp; Performance Marketing Agency
+We help brands 10x their leads with data-driven ads + content
+🔥 ₹50Cr+ in ad spend managed | 200+ brands grown
+👇 Free Audit — DM "GROW" or click link</pre>
+        <button class="copy-btn" style="position:absolute;top:16px;right:16px;" onclick="copyText(document.getElementById('bio-text').innerText,this)">Copy</button>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="view" id="view-calendar">
+      <p class="eyebrow">Module 02</p>
+      <h1 class="page-title">30-Day Content Calendar</h1>
+      <p class="page-sub">Check off each day as it's published. Progress saves automatically in this browser.</p>
+      <div class="cal-filters" id="cal-filters"></div>
+      <div id="cal-list"></div>
+    </div>
+
+    <!-- HOOKS -->
+    <div class="view" id="view-hooks">
+      <p class="eyebrow">Module 03</p>
+      <h1 class="page-title">Hook Library — 50 Tested Hooks</h1>
+      <p class="page-sub">Filter by category, copy directly into your script or caption.</p>
+      <div class="hook-cats" id="hook-cats"></div>
+      <div id="hook-list"></div>
+    </div>
+
+    <!-- CAPTIONS -->
+    <div class="view" id="view-captions">
+      <p class="eyebrow">Module 04</p>
+      <h1 class="page-title">Caption Template Library</h1>
+      <p class="page-sub">Proven copywriting frameworks — swap in your own numbers and offer.</p>
+      <div id="cap-list"></div>
+    </div>
+
+    <!-- HASHTAGS -->
+    <div class="view" id="view-hashtags">
+      <p class="eyebrow">Module 05</p>
+      <h1 class="page-title">Hashtag Builder</h1>
+      <p class="page-sub">Tap tags to build your set. Rule of thumb: 3–4 broad + 5–6 medium + 3–4 low-competition. Never exceed 15.</p>
+      <div id="tier-container"></div>
+      <div class="section-h" style="margin-top:10px;"><h2>Your Set (<span id="htag-count">0</span>)</h2><button class="btn ghost sm" onclick="clearTags()">Clear</button></div>
+      <div class="htag-output" id="htag-output">Tap hashtags above to build your caption-ready set.</div>
+      <button class="copy-btn" style="margin-top:10px;" onclick="copyText(document.getElementById('htag-output').innerText,this)">Copy Set</button>
+    </div>
+
+    <!-- SCORE -->
+    <div class="view" id="view-score">
+      <p class="eyebrow">Module 06</p>
+      <h1 class="page-title">Content Score Calculator</h1>
+      <p class="page-sub">Run every Reel or Carousel through this checklist before publishing.</p>
+      <div class="grid2">
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h3 style="margin-top:0;">Reel Checklist</h3>
+            <div id="reel-checklist"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Carousel Checklist</h3>
+            <div id="carousel-checklist"></div>
+          </div>
+        </div>
+        <div class="card score-ring" style="align-self:start;">
+          <div class="label" style="color:var(--grey);font-size:12px;text-transform:uppercase;">Content Score</div>
+          <div class="big" id="score-num">0%</div>
+          <div class="of">Publish-Readiness</div>
+          <div class="score-verdict" id="score-verdict">Check items to score this post.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="view" id="view-schedule">
+      <p class="eyebrow">Module 07</p>
+      <h1 class="page-title">Posting Strategy — Best Times (IST)</h1>
+      <p class="page-sub">Based on Indian business-audience behaviour and Meta algorithm patterns.</p>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Content Type</th><th>Best Days</th><th>Best Times</th><th>Why</th></tr></thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TRACKER -->
+    <div class="view" id="view-tracker">
+      <p class="eyebrow">Module 08</p>
+      <h1 class="page-title">Performance Tracker</h1>
+      <p class="page-sub">Log weekly numbers. Stored locally in this browser — export anytime.</p>
+      <div class="card">
+        <div class="tracker-form">
+          <div><label>Date</label><input type="date" id="t-date"></div>
+          <div><label>Post / Reel</label><input type="text" id="t-post" placeholder="e.g. Reel #4"></div>
+          <div><label>Reach</label><input type="number" id="t-reach" placeholder="0"></div>
+          <div><label>Saves</label><input type="number" id="t-saves" placeholder="0"></div>
+          <div><label>DM Leads</label><input type="number" id="t-leads" placeholder="0"></div>
+        </div>
+        <button class="btn gold" onclick="addTrackerRow()">+ Add Entry</button>
+        <button class="btn ghost" style="margin-left:8px;" onclick="exportTracker()">Export CSV</button>
+        <table style="margin-top:20px;">
+          <thead><tr><th>Date</th><th>Post</th><th>Reach</th><th>Saves</th><th>DM Leads</th><th></th></tr></thead>
+          <tbody id="tracker-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer-note">TRIONEX INDIA Social Media Ops Toolkit — built from the 20-module strategy system. Data is stored only in your browser (localStorage) — nothing is sent to a server.</div>
+  </main>
+</div>
+
+<script>
+/* ---------- NAV ---------- */
+document.querySelectorAll('.nav-item').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+  });
+});
+
+function copyText(text,btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerText; btn.innerText='Copied ✓'; btn.classList.add('copied');
+    setTimeout(()=>{btn.innerText=orig; btn.classList.remove('copied');},1400);
+  });
+}
+
+/* ---------- CALENDAR DATA ---------- */
+const calendar = [
+{d:1,type:'Reel',pillar:'Authority',topic:'5 Reasons Your Meta Ads Are Burning Money in 2026',hook:'Stop. Before you boost your next post, watch this.',cta:'DM "AUDIT" for free review',time:'7:00 PM',priority:'High'},
+{d:2,type:'Carousel',pillar:'Proof',topic:'We Spent ₹5L on Meta Ads — Here Are the Exact Results',hook:'Real numbers. Real results. Zero BS.',cta:'Save this for your next campaign',time:'9:00 AM',priority:'High'},
+{d:3,type:'Story',pillar:'BTS',topic:'Agency morning routine + client call sneak peek',hook:'Poll: What\'s your biggest marketing challenge?',cta:'DM to chat',time:'11:00 AM',priority:'Med'},
+{d:4,type:'Reel',pillar:'Storytelling',topic:'How a local business owner went from ₹0 to ₹8L/month using performance marketing',hook:'He was about to shut down his business. Then this happened.',cta:'DM "STORY" to learn more',time:'7:00 PM',priority:'High'},
+{d:5,type:'Carousel',pillar:'Education',topic:'The Meta Algorithm in 2026 — Everything Changed. Here\'s What Works Now',hook:'Most marketers don\'t know this yet.',cta:'Save + share with your team',time:'9:00 AM',priority:'High'},
+{d:6,type:'Meme',pillar:'Meme',topic:'Client: "Can we go viral for free?" Meme',hook:'(Visual humor)',cta:'Tag your client 😂',time:'12:00 PM',priority:'Med'},
+{d:7,type:'Reel',pillar:'Hot Take',topic:'Unpopular Opinion: Your agency is robbing you.',hook:'I said what I said.',cta:'Comment "TRUTH" if you agree',time:'6:00 PM',priority:'High'},
+{d:8,type:'Carousel',pillar:'Education',topic:'Google Ads vs Meta Ads — Which Should You Run in 2026?',hook:'One of these is wasting your money. Find out which.',cta:'Save this before running any ads',time:'9:00 AM',priority:'High'},
+{d:9,type:'Story',pillar:'Engagement',topic:'Q&A: Ask me anything about Meta Ads',hook:'Story question box',cta:'Answer in DM',time:'10:00 AM',priority:'Med'},
+{d:10,type:'Reel',pillar:'Authority',topic:'The Performance Marketing Framework We Use for Every Client',hook:'This framework has generated ₹50Cr+ in results. Watch until the end.',cta:'DM "FRAMEWORK" for full PDF',time:'7:00 PM',priority:'High'},
+{d:11,type:'Carousel',pillar:'Proof',topic:'Client Case Study: Real Estate Brand — 300% More Leads in 60 Days',hook:'300% more leads. Same budget. Different strategy.',cta:'DM "CASE" to see full breakdown',time:'9:00 AM',priority:'High'},
+{d:12,type:'Reel',pillar:'Storytelling',topic:'Founder story: Why I started TRIONEX INDIA',hook:'5 years ago, I was working a 9-to-5 I hated...',cta:'Follow for more of our journey',time:'6:00 PM',priority:'High'},
+{d:13,type:'Story',pillar:'Education',topic:'10 Instagram SEO Keywords every brand must use in their bio',hook:'Use these or stay invisible.',cta:'Save + Apply Today',time:'9:00 AM',priority:'Med'},
+{d:14,type:'Story',pillar:'Sales',topic:'We have 2 onboarding slots open this month',hook:'Countdown timer story',cta:'DM "SLOT"',time:'8:00 AM',priority:'Med'},
+{d:15,type:'Reel',pillar:'Education',topic:'5 WhatsApp Marketing Mistakes Destroying Your Business',hook:'If you\'re doing #3, stop immediately.',cta:'DM "WHATSAPP" for free guide',time:'7:00 PM',priority:'High'},
+{d:16,type:'Carousel',pillar:'Education',topic:'The Only Content Calendar You\'ll Ever Need — For Any Business',hook:'Steal this. We use it for every client.',cta:'Save + Share',time:'9:00 AM',priority:'High'},
+{d:17,type:'Reel',pillar:'Proof',topic:'We audited 50 Indian business Instagram profiles. Here\'s what we found.',hook:'50 audits. Same 5 mistakes. Every. Single. Time.',cta:'DM "AUDIT" for your free review',time:'6:00 PM',priority:'High'},
+{d:18,type:'Story',pillar:'BTS',topic:'Team workflow + tools we use (free only)',hook:'Poll: Do you plan content in advance?',cta:'Share your answer',time:'11:00 AM',priority:'Med'},
+{d:19,type:'Carousel',pillar:'Storytelling',topic:'From ₹10K/month to ₹2L/month — A Startup\'s Growth Story',hook:'This is what 8 months of real performance marketing looks like.',cta:'DM "GROWTH" for free consult',time:'9:00 AM',priority:'High'},
+{d:20,type:'Reel',pillar:'Hot Take',topic:'Stop posting 3 times a day. Here\'s why less is more.',hook:'The agencies posting 10x/day are losing to accounts posting 3x/week.',cta:'Comment your posting frequency',time:'7:00 PM',priority:'High'},
+{d:21,type:'Meme',pillar:'Meme',topic:'Me explaining to my client why we need ₹50K ad budget',hook:'(Relatable meme format)',cta:'Tag your marketing team',time:'12:00 PM',priority:'Med'},
+{d:22,type:'Carousel',pillar:'Education',topic:'AI Tools We Use to Create Premium Content for FREE in 2026',hook:'We\'ve replaced ₹50K/month in software with these free AI tools.',cta:'Save — you\'ll thank us later',time:'9:00 AM',priority:'High'},
+{d:23,type:'Reel',pillar:'Authority',topic:'The Real Reason Most Ads in India Don\'t Work',hook:'It\'s not your budget. It\'s not your audience. It\'s this one thing.',cta:'DM "ADS" for our free audit',time:'7:00 PM',priority:'High'},
+{d:24,type:'Story',pillar:'Engagement',topic:'Client appreciation story + testimonial feature',hook:'Slider: Rate your marketing from 1–10',cta:'DM if you want results like this',time:'10:00 AM',priority:'Med'},
+{d:25,type:'Carousel',pillar:'Proof',topic:'TRIONEX 25-Day Results Update — Our Own Growth Report',hook:'We practice what we preach. Here are our own numbers.',cta:'Follow to track our growth live',time:'9:00 AM',priority:'High'},
+{d:26,type:'Reel',pillar:'Education',topic:'How to Write Captions That Actually Convert — Step by Step',hook:'The difference between 0 leads and 50 leads is your caption.',cta:'DM "COPY" for caption templates',time:'7:00 PM',priority:'High'},
+{d:27,type:'Carousel',pillar:'Education',topic:'Personal Branding for Business Owners — The 2026 Blueprint',hook:'Your personal brand is your most valuable business asset.',cta:'Save + Tag a founder who needs this',time:'9:00 AM',priority:'Med'},
+{d:28,type:'Reel',pillar:'Storytelling',topic:'What I wish I knew before starting a digital agency in India',hook:'If I started TRIONEX again, I\'d do these 5 things differently.',cta:'Comment your #1 lesson',time:'6:00 PM',priority:'High'},
+{d:29,type:'Story',pillar:'Sales',topic:'Last 2 slots open for July onboarding',hook:'Countdown story + testimonial',cta:'DM "READY"',time:'8:00 AM',priority:'Med'},
+{d:30,type:'Reel',pillar:'Authority',topic:'TRIONEX Monthly Report — Everything That Worked in July',hook:'30 days. Real data. Real results.',cta:'DM "REPORT" for the PDF',time:'7:00 PM',priority:'High'}
+];
+
+let calFilter='All';
+function renderCalFilters(){
+  const types=['All','Reel','Carousel','Story','Meme'];
+  const c=document.getElementById('cal-filters');
+  c.innerHTML='';
+  types.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='chip'+(calFilter===t?' active':'');
+    b.innerText=t;
+    b.onclick=()=>{calFilter=t;renderCalFilters();renderCalendar();};
+    c.appendChild(b);
+  });
+}
+function getDone(){return JSON.parse(localStorage.getItem('trionex_cal_done')||'{}');}
+function setDone(o){localStorage.setItem('trionex_cal_done',JSON.stringify(o));}
+function renderCalendar(){
+  const done=getDone();
+  const list=document.getElementById('cal-list');
+  list.innerHTML='';
+  const filtered=calendar.filter(x=>calFilter==='All'||x.type===calFilter);
+  filtered.forEach(item=>{
+    const isDone=!!done[item.d];
+    const row=document.createElement('div');
+    row.className='cal-day'+(isDone?' done':'');
+    row.innerHTML=`
+      <div class="d-num">${String(item.d).padStart(2,'0')}</div>
+      <div class="d-body">
+        <div class="d-top">
+          <span class="tag ${item.type.toLowerCase()}">${item.type}</span>
+          <span class="tag ${item.priority==='High'?'high':'med'}">${item.priority}</span>
+          <span class="d-meta">${item.pillar}</span>
+        </div>
+        <p class="d-topic">${item.topic}</p>
+        <p class="d-hook">"${item.hook}"</p>
+        <p class="d-meta">${item.cta} · Post at ${item.time} IST</p>
+      </div>
+      <input type="checkbox" ${isDone?'checked':''} onchange="toggleDay(${item.d})">
+    `;
+    list.appendChild(row);
+  });
+  document.getElementById('stat-done').innerText = Object.values(done).filter(Boolean).length + '/30';
+}
+function toggleDay(d){
+  const done=getDone();
+  done[d]=!done[d];
+  setDone(done);
+  renderCalendar();
+}
+
+/* ---------- HOOKS DATA ---------- */
+const hooks = [
+{c:'Curiosity',t:"Nobody in the marketing industry wants you to know this."},
+{c:'Curiosity',t:"I discovered something on Instagram that broke my brain."},
+{c:'Curiosity',t:"The #1 thing separating ₹1L/month agencies from ₹10L/month agencies."},
+{c:'Curiosity',t:"This single change increased our client's leads by 340%."},
+{c:'Curiosity',t:"Why is nobody talking about this Meta ads strategy?"},
+{c:'Curiosity',t:"The algorithm just changed. Most agencies missed it."},
+{c:'Curiosity',t:"I ran the same ad for 90 days. Here's what really happened."},
+{c:'Curiosity',t:"There's a secret Facebook audience most advertisers don't know exists."},
+{c:'Curiosity',t:"We found a targeting glitch in Meta Ads. It's not a glitch."},
+{c:'Curiosity',t:"The real reason your competitor's ads outperform yours."},
+{c:'Fear',t:"You're losing ₹10,000/day and you don't even know it."},
+{c:'Fear',t:"Your digital agency might be robbing you. Here's how to check."},
+{c:'Fear',t:"STOP boosting posts immediately — here's why."},
+{c:'Fear',t:"If your website doesn't do this, you're invisible on Google."},
+{c:'Fear',t:"Every day you're not running retargeting ads, you're paying for nothing."},
+{c:'Fear',t:"Your competitors are eating your leads right now."},
+{c:'Fear',t:"The Instagram mistake that killed a ₹5Cr business."},
+{c:'Fear',t:"Why your organic reach just dropped 80% — and what to do."},
+{c:'Fear',t:"I've seen this destroy businesses. Please don't make this mistake."},
+{c:'Fear',t:"Your WhatsApp number might be getting your ads banned."},
+{c:'Authority',t:"After managing ₹50Cr+ in ads, here's what I know for certain."},
+{c:'Authority',t:"We've grown 200+ brands. These 3 things always work."},
+{c:'Authority',t:"I've seen thousands of ad campaigns. This one performed best."},
+{c:'Authority',t:"The framework we use for every ₹1L+ ad campaign."},
+{c:'Authority',t:"What 5 years in performance marketing taught me about business growth."},
+{c:'Authority',t:"I've audited 50 ad accounts. Here's the pattern I found."},
+{c:'Authority',t:"Every top-performing Indian brand does this. Here's what it is."},
+{c:'Authority',t:"I've built funnels for real estate, healthcare, and SaaS. Same formula works."},
+{c:'Authority',t:"The exact process we use to generate 10x ROI for clients."},
+{c:'Authority',t:"After 5 years of running Meta ads in India, here's my honest take."},
+{c:'Storytelling',t:"He was about to shut down his business. Then we got the call."},
+{c:'Storytelling',t:"5 years ago I was broke. Here's what changed everything."},
+{c:'Storytelling',t:"She called us at 11 PM crying about her failing ads. Here's what happened next."},
+{c:'Storytelling',t:"The client who doubted us. And what happened 60 days later."},
+{c:'Storytelling',t:"I made every mistake possible in year 1. Here's what I learned."},
+{c:'Storytelling',t:"Nobody believed a small agency from India could do this. We proved them wrong."},
+{c:'Storytelling',t:"The day our biggest campaign almost failed — and what saved it."},
+{c:'Storytelling',t:"We lost our first big client. It was the best thing that ever happened to us."},
+{c:'Storytelling',t:"I almost quit digital marketing. One result changed my mind forever."},
+{c:'Storytelling',t:"From ₹40K to ₹4L/month. One real estate client's journey in 6 months."},
+{c:'Question',t:"What if your ads could generate leads while you sleep?"},
+{c:'Question',t:"Is your Instagram profile sending clients away without you knowing?"},
+{c:'Question',t:"Do you know what your ad account's ROAS actually means?"},
+{c:'Question',t:"What would 10x more leads do for your business?"},
+{c:'Question',t:"Are you targeting the right audience — or just a big one?"},
+{c:'Question',t:"Why does your competitor get more leads with a smaller budget?"},
+{c:'Question',t:"What if you could cut your ad spend by 40% and get better results?"},
+{c:'Question',t:"Is your content attracting clients or just likes?"},
+{c:'Question',t:"What's the real cost of NOT running digital ads for your business?"},
+{c:'Question',t:"Are you paying for clicks — or for customers?"}
+];
+let hookFilter='All';
+function renderHookCats(){
+  const cats=['All','Curiosity','Fear','Authority','Storytelling','Question'];
+  const c=document.getElementById('hook-cats');
+  c.innerHTML='';
+  cats.forEach(cat=>{
+    const b=document.createElement('button');
+    b.className='chip'+(hookFilter===cat?' active':'');
+    b.innerText=cat;
+    b.onclick=()=>{hookFilter=cat;renderHookCats();renderHooks();};
+    c.appendChild(b);
+  });
+}
+function renderHooks(){
+  const list=document.getElementById('hook-list');
+  list.innerHTML='';
+  hooks.forEach((h,i)=>{
+    if(hookFilter!=='All' && h.c!==hookFilter) return;
+    const row=document.createElement('div');
+    row.className='hook-item';
+    const txt=document.createElement('div');
+    txt.className='txt';
+    txt.innerHTML=`<span class="idx">${String(i+1).padStart(2,'0')}</span>`;
+    txt.appendChild(document.createTextNode(h.t));
+    const btn=document.createElement('button');
+    btn.className='copy-btn';
+    btn.innerText='Copy';
+    btn.addEventListener('click',()=>copyText(h.t,btn));
+    row.appendChild(txt);
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+
+/* ---------- CAPTIONS ---------- */
+const captions = [
+{title:'AIDA Framework',body:`🚨 YOUR ADS ARE BLEEDING MONEY.
+
+Most business owners in India are running Meta ads and getting results that don't even cover the ad spend.
+
+Here's what the top 1% do differently:
+They don't just run ads. They build SYSTEMS.
+
+✅ Proper pixel setup
+✅ Audience research (not guesswork)
+✅ Creative testing (3 minimum)
+✅ Retargeting sequences
+✅ WhatsApp funnel at the backend
+
+The difference between ₹5,000 wasted and ₹5,00,000 in revenue is a STRATEGY.
+
+DM us "AUDIT" — we'll review your ad account completely free.
+
+📈 TRIONEX INDIA | Performance Marketing that actually performs.`},
+{title:'PAS Framework',body:`The problem with most Indian digital agencies?
+
+They take your money. Run some ads. Send you a report full of vanity metrics. And when you ask about ROI — they go quiet.
+
+Sound familiar?
+
+You deserve better.
+
+At TRIONEX INDIA, we work differently:
+📊 Every rupee tracked
+📈 Every result reported transparently
+🎯 Every campaign built for one goal — YOUR growth
+
+No fluff. No excuses. Just data.
+
+Ready to work with an agency that actually cares about your numbers?
+DM "GROW" and let's talk.`},
+{title:'Storytelling Caption',body:`2019. One client. One laptop. Zero experience.
+
+That was TRIONEX INDIA's beginning.
+
+I remember staying up until 3 AM reading every marketing book, watching every ad course, testing every strategy I could find.
+
+Not because I had to. Because I was OBSESSED with one question:
+"What actually makes businesses grow?"
+
+5 years later — the answer is clearer than ever.
+It's not the budget. It's not the platform. It's not the content.
+It's the STRATEGY behind all of it.
+
+If you're a business owner reading this — your growth story hasn't been written yet.
+DM "STORY" and tell us about your business. 📩`},
+{title:'Authority / Data Caption',body:`We analyzed 50 Indian business ad accounts last quarter.
+
+Here's what we found 👇
+
+47 of them had the same 5 problems:
+1. Audience size too broad (2Cr+ people targeted)
+2. No conversion tracking (flying blind)
+3. Same creative running for 30+ days (creative fatigue)
+4. Zero retargeting (warmest leads ignored)
+5. No clear offer in the ad (why should they click?)
+
+Performance marketing isn't magic. It's process. It's data. It's iteration.
+
+Which of these 5 are you missing? Comment below 👇`},
+{title:'Short Power Caption (Reels)',body:`Your ads aren't failing.
+Your strategy is.
+
+Let's fix that.
+
+DM "AUDIT" 🎯`}
+];
+function renderCaptions(){
+  const list=document.getElementById('cap-list');
+  list.innerHTML='';
+  captions.forEach((c,i)=>{
+    const card=document.createElement('div');
+    card.className='card cap-card';
+    const head=document.createElement('div');
+    head.className='cap-head';
+    const h3=document.createElement('h3');
+    h3.style.cssText='margin:0;font-size:15px;';
+    h3.innerText=c.title;
+    const btn=document.createElement('button');
+    btn.className='copy-btn';
+    btn.innerText='Copy';
+    btn.addEventListener('click',()=>copyText(c.body,btn));
+    head.appendChild(h3);
+    head.appendChild(btn);
+    const body=document.createElement('div');
+    body.className='cap-body';
+    body.innerText=c.body;
+    card.appendChild(head);
+    card.appendChild(body);
+    list.appendChild(card);
+  });
+}
+
+/* ---------- HASHTAGS ---------- */
+const tiers = [
+{name:'Tier 1 — Broad (use 3–4)',desc:'500K–10M posts · discoverability',tags:['#DigitalMarketing','#MetaAds','#SocialMediaMarketing','#MarketingTips','#PerformanceMarketing']},
+{name:'Tier 2 — Medium (use 5–6)',desc:'50K–500K posts · niche relevance',tags:['#DigitalMarketingIndia','#IndiaMarketing','#FacebookAdsIndia','#LeadGenerationIndia','#InstagramMarketingIndia','#StartupIndia','#MarketingAgencyIndia','#ContentMarketingIndia']},
+{name:'Tier 3 — Low competition (use 3–4)',desc:'Under 50K posts · fastest to rank',tags:['#TRIONEXIndia','#PerformanceMarketingIndia','#GoogleAdsIndia','#MetaAdsIndia2026','#DigitalAgencyIndia']},
+{name:'Real Estate',desc:'Industry-specific',tags:['#RealEstateMarketing','#RealEstateLeads','#PropertyMarketing','#RealEstateIndia','#HousingAds']},
+{name:'E-Commerce',desc:'Industry-specific',tags:['#EcommerceMarketing','#D2CIndia','#ShopifyIndia','#EcommerceAds','#D2CBrand']},
+{name:'Personal Branding',desc:'Industry-specific',tags:['#PersonalBranding','#FounderBrand','#CEOLife','#EntrepreneurIndia','#ThoughtLeadership']}
+];
+let selectedTags=new Set();
+function renderTiers(){
+  const c=document.getElementById('tier-container');
+  c.innerHTML='';
+  tiers.forEach(tier=>{
+    const div=document.createElement('div');
+    div.className='card tier-card';
+    div.innerHTML=`<div class="tier-head"><h3>${tier.name}</h3><span class="desc">${tier.desc}</span></div><div class="htag-list">${tier.tags.map(t=>`<span class="htag" data-tag="${t}" onclick="toggleTag('${t}',this)">${t}</span>`).join('')}</div>`;
+    c.appendChild(div);
+  });
+}
+function toggleTag(tag,el){
+  if(selectedTags.has(tag)){selectedTags.delete(tag);el.classList.remove('selected');}
+  else{selectedTags.add(tag);el.classList.add('selected');}
+  updateTagOutput();
+}
+function clearTags(){
+  selectedTags.clear();
+  document.querySelectorAll('.htag').forEach(e=>e.classList.remove('selected'));
+  updateTagOutput();
+}
+function updateTagOutput(){
+  document.getElementById('htag-count').innerText=selectedTags.size;
+  document.getElementById('htag-output').innerText = selectedTags.size ? Array.from(selectedTags).join(' ') : 'Tap hashtags above to build your caption-ready set.';
+}
+
+/* ---------- SCORE ---------- */
+const reelChecklist = [
+"Hook tested — stops the scroll in 2 seconds",
+"Captions enabled (auto-captions)",
+"Duration optimized (40–90 seconds)",
+"End screen: 2+ seconds with clear CTA",
+"Trending audio selected",
+"First frame is high-contrast still frame",
+"Thumbnail manually selected",
+"Caption includes keywords (not just hashtags)",
+"Alt text written with keywords",
+"Location tag added",
+"Posted within peak time window"
+];
+const carouselChecklist = [
+"Slide 1 = stop-scroll thumbnail, no text cutoff",
+"Minimum 7 slides",
+"Slide 2 delivers immediate value",
+"Last slide = clear CTA + follow prompt",
+"Caption starts strong (visible without 'more')",
+"'Save this' explicitly mentioned in caption",
+"10–15 hashtags used",
+"Alt text set for each image"
+];
+function renderChecklists(){
+  const r=document.getElementById('reel-checklist');
+  reelChecklist.forEach((item,i)=>{
+    r.innerHTML+=`<div class="score-check"><input type="checkbox" id="r${i}" onchange="updateScore()"><label for="r${i}">${item}</label></div>`;
+  });
+  const cc=document.getElementById('carousel-checklist');
+  carouselChecklist.forEach((item,i)=>{
+    cc.innerHTML+=`<div class="score-check"><input type="checkbox" id="c${i}" onchange="updateScore()"><label for="c${i}">${item}</label></div>`;
+  });
+}
+function updateScore(){
+  const boxes=document.querySelectorAll('#reel-checklist input, #carousel-checklist input');
+  const total=boxes.length;
+  const checked=Array.from(boxes).filter(b=>b.checked).length;
+  const pct=total?Math.round((checked/total)*100):0;
+  document.getElementById('score-num').innerText=pct+'%';
+  const v=document.getElementById('score-verdict');
+  if(pct===0)v.innerText='Check items to score this post.';
+  else if(pct<50)v.innerText='Needs work before publishing.';
+  else if(pct<80)v.innerText='Good — a few gaps remain.';
+  else v.innerText='Publish-ready. Strong algorithm signals.';
+}
+
+/* ---------- SCHEDULE ---------- */
+const schedule = [
+['Reels','Tue, Thu, Sat','7:00–8:00 PM','Post-work scrolling peak'],
+['Carousels','Mon, Wed','9:00–10:00 AM','Morning save-for-later behaviour'],
+['Static Posts','Any day','12:00–1:00 PM','Lunch break browsing'],
+['Stories','Every day','8AM · 1PM · 7PM','Three daily story waves'],
+['Lives','Friday','7:00–9:00 PM','Weekend prep mindset']
+];
+function renderSchedule(){
+  const b=document.getElementById('schedule-body');
+  schedule.forEach(r=>{
+    b.innerHTML+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="color:var(--grey);">${r[3]}</td></tr>`;
+  });
+}
+
+/* ---------- TRACKER ---------- */
+function getTracker(){return JSON.parse(localStorage.getItem('trionex_tracker')||'[]');}
+function setTracker(arr){localStorage.setItem('trionex_tracker',JSON.stringify(arr));}
+function renderTracker(){
+  const rows=getTracker();
+  const body=document.getElementById('tracker-body');
+  body.innerHTML='';
+  let leadTotal=0;
+  rows.forEach((r,i)=>{
+    leadTotal+=Number(r.leads||0);
+    body.innerHTML+=`<tr><td>${r.date||'-'}</td><td>${r.post||'-'}</td><td>${r.reach||0}</td><td>${r.saves||0}</td><td>${r.leads||0}</td><td><button class="del-btn" onclick="delTrackerRow(${i})">✕</button></td></tr>`;
+  });
+  document.getElementById('stat-leads').innerText=leadTotal;
+}
+function addTrackerRow(){
+  const rows=getTracker();
+  rows.push({
+    date:document.getElementById('t-date').value,
+    post:document.getElementById('t-post').value,
+    reach:document.getElementById('t-reach').value,
+    saves:document.getElementById('t-saves').value,
+    leads:document.getElementById('t-leads').value
+  });
+  setTracker(rows);
+  ['t-date','t-post','t-reach','t-saves','t-leads'].forEach(id=>document.getElementById(id).value='');
+  renderTracker();
+}
+function delTrackerRow(i){
+  const rows=getTracker();
+  rows.splice(i,1);
+  setTracker(rows);
+  renderTracker();
+}
+function exportTracker(){
+  const rows=getTracker();
+  let csv='Date,Post,Reach,Saves,DM Leads\n';
+  rows.forEach(r=>csv+=`${r.date},${r.post},${r.reach},${r.saves},${r.leads}\n`);
+  const blob=new Blob([csv],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='trionex-performance.csv';a.click();
+}
+
+/* ---------- INIT ---------- */
+renderCalFilters();renderCalendar();
+renderHookCats();renderHooks();
+renderCaptions();
+renderTiers();updateTagOutput();
+renderChecklists();updateScore();
+renderSchedule();
+renderTracker();
+</script>
+</body>
+</html>
